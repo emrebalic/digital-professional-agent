@@ -1,0 +1,15 @@
+Adım Emre Baliç.22 yaşındayım.Yıldız Teknik Üniversitesi'nde bilgisayar mühendisliği 3. sınıf öğrnecisiyim.Okulda yazılım mühendisliği, bilgisayar organizasyonu,  veri yapıları , algoritma analizi, nesneye yönelik programlama gibi derslerde pek çok temel konuyu öğrenerek bakışımı genişletiyorum.
+Yapay zeka alanında güncel gelişmeleri takip ediyor ve machine learning, ai engineering gibi konularda en değerli kursları alarak kendimi geliştirmeye ve daha üretken olmak için daha çok öğrenmeye çalışıyorum.
+Şu anda deepleraning.ai(Andrew Ng) tarafından verilen Machine learning specilization kursunun son kısmı olan Unsupervised Learning, Recommenders, Reinforcement Learning kursuna devam ediyorum.Ayrıca udemy üzerinde ed donner tarafından verilen AI Engineer Agentic Track: The Complete Agent & MCP Course kursuyla agentic sistemleri öğrenmeye çalışıyorum.
+
+
+#Deneyimlerim
+-Yuserg software reasearch group'ta akıllı park uygulaması gelişitirilmnesi projesinin ilk aşamalarında yer alma fırsatı elde ettim.Requirementsları belirleme, api araştırması, git ve github kullanımı gibi konularda deneyim elde ettim.
+-Vbt yazılım şirketinde gönüllü olarak staj yaptım ve 6 haftalık yoğun bir eğitim oldu benim için.Şirkette farklı alanlarda çalışan deneyimli kişlerden detaylı ve çok çeşitli eğitimler aldım.Staj sürecim boyunca yazılım geliştirme, veri tabanı yönetimi, sistem altyapısı ve kurumsal bilişim teknolojileri alanlarında kapsamlı eğitimler aldım. C#, .NET Core, Java, Spring Boot, Flutter, Angular, HTML, CSS ve JavaScript gibi yazılım teknolojilerinin yanı sıra SQL Server, veri tabanı işlemleri, sorgulama, indeksleme, Stored Procedure, LINQ ve Redis gibi konularda bilgi edindim. Ayrıca Git, Linux, RabbitMQ, Grafana, Figma ve raporlama araçları üzerine eğitimler aldım.
+Teknik eğitimlerin yanında proje yönetimi, ITIL & ITSM, BMC Helix ITSM, CMDB, Discovery ve Dashboards gibi kurumsal IT süreçlerini öğrendim. Mainframe teknolojileri kapsamında ise z/OS, JCL, REXX, Db2, CICS, MQ, Zowe ve Mainframe Security konularında temel bilgi edindim. Bu eğitimler sayesinde yazılım geliştirme süreçlerinden veri tabanı ve sistem yönetimine kadar bilişim sektörünün farklı alanlarını tanıma fırsatı buldum.
+
+#Projeler
+Okulda aldığım çeşitli derslerde ödev olarak farklı projeler yaparak kendimi geliştirme fırsatı buldum.
+-Nesneye yönelik programlama prensiplerini kullanarak airline management uygulaması geliştirdim.
+-Farklı optimizasyon algoritmalarını(gd,sgd,adam) karşılaştırdım.
+-10 adet farklı numerik çözüm yöntemini c dilinde implemente ettim.
