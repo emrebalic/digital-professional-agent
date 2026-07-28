@@ -416,7 +416,81 @@ footer,
 .message-row .prose p:last-child {
     margin-bottom: 0 !important;
 }
+/* =========================================================
+   REMOVE NESTED MESSAGE RECTANGLES
+   ========================================================= */
 
+/* Dıştaki mesaj satırları tamamen şeffaf olsun */
+.message-row,
+.message-row > div,
+.message-wrap,
+.bubble-wrap,
+.message-row .role {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Sadece en dış gerçek mesaj balonu görünsün */
+.message-row .message,
+.message-row .message-bubble,
+.message-row .bubble {
+    box-shadow: none !important;
+}
+
+/* Balon içindeki tüm katmanları şeffaflaştır */
+.message-row .message > div,
+.message-row .message-bubble > div,
+.message-row .bubble > div,
+.message-row .prose,
+.message-row .prose > div,
+.message-row .prose p,
+.message-row .prose ul,
+.message-row .prose ol,
+.message-row .prose li {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Assistant: tek dikdörtgen */
+.message-row.bot-row .message,
+.message-row.bot-row .message-bubble,
+.message-row.bot-row .bubble,
+.message-row[data-role="assistant"] .message,
+.message-row[data-role="assistant"] .message-bubble,
+.message-row[data-role="assistant"] .bubble {
+    background: var(--twin-blue-soft) !important;
+    border: 0 !important;
+    border-left: 3px solid var(--twin-blue) !important;
+    border-radius: 14px !important;
+    padding: 12px 16px !important;
+}
+
+/* User: tek dikdörtgen */
+.message-row.user-row .message,
+.message-row.user-row .message-bubble,
+.message-row.user-row .bubble,
+.message-row[data-role="user"] .message,
+.message-row[data-role="user"] .message-bubble,
+.message-row[data-role="user"] .bubble {
+    background: var(--twin-surface-2) !important;
+    border: 1px solid var(--twin-border) !important;
+    border-radius: 14px !important;
+    padding: 10px 14px !important;
+}
+
+/* İçerideki ekstra dikey çizgileri kaldır */
+.message-row .message *::before,
+.message-row .message *::after,
+.message-row .message-bubble *::before,
+.message-row .message-bubble *::after,
+.message-row .bubble *::before,
+.message-row .bubble *::after {
+    border: 0 !important;
+    box-shadow: none !important;
+}
 
 /* =========================================================
    USER MESSAGE
@@ -759,43 +833,316 @@ button[variant="primary"] svg {
     color: #08182C;
 }
 
-
 /* =========================================================
    MOBILE
    ========================================================= */
 
 @media (max-width: 640px) {
 
-    .gradio-container {
-        padding: 22px 14px 34px !important;
+    html,
+    body,
+    gradio-app {
+        width: 100% !important;
+        overflow-x: hidden !important;
     }
 
+    .gradio-container {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        margin: 0 !important;
+        padding: 18px 10px 28px !important;
+    }
+
+    /* Header */
+
+    .twin-hero {
+        margin-bottom: 18px !important;
+    }
 
     .twin-symbol {
-        transform: scale(0.9);
+        width: 68px !important;
+        height: 58px !important;
+        margin-bottom: 6px !important;
+        transform: scale(0.85);
     }
-
 
     .twin-hero h1 {
-        font-size: 25px !important;
+        margin-top: 4px !important;
+
+        font-size: 24px !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.025em !important;
     }
 
+    .twin-subtitle {
+        padding: 0 12px !important;
+
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Social links */
+
+    .social-links {
+        gap: 8px !important;
+        margin-top: 13px !important;
+    }
+
+    .social-links a {
+        padding: 7px 10px !important;
+        font-size: 12px !important;
+    }
+
+    .social-icon {
+        width: 20px !important;
+        height: 20px !important;
+        flex-basis: 20px !important;
+    }
+
+    /* Chat area */
+
+    .chatbot,
+    .chatbot.block {
+        width: 100% !important;
+        min-height: 420px !important;
+        max-height: 62vh !important;
+
+        border-radius: 10px !important;
+    }
+
+    /* Message rows */
+
+    .message-row {
+        width: 100% !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
 
     .message-row.user-row .message,
     .message-row.user-row .message-bubble,
     .message-row.user-row .bubble,
     .message-row[data-role="user"] .message,
     .message-row[data-role="user"] .message-bubble,
-    .message-row[data-role="user"] .bubble,
+    .message-row[data-role="user"] .bubble {
+        min-width: 0 !important;
+        width: auto !important;
+        max-width: 88% !important;
+
+        padding: 10px 13px !important;
+
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+    }
+
     .message-row.bot-row .message,
     .message-row.bot-row .message-bubble,
     .message-row.bot-row .bubble,
     .message-row[data-role="assistant"] .message,
     .message-row[data-role="assistant"] .message-bubble,
     .message-row[data-role="assistant"] .bubble {
+        width: auto !important;
+        max-width: 94% !important;
+
+        padding: 11px 14px !important;
+
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+    }
+
+    .message-row .message p,
+    .message-row .message-bubble p,
+    .message-row .bubble p,
+    .message-row .prose p,
+    .message-row li {
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+    }
+
+    /* Input row */
+
+    .input-row,
+    .gr-input-row,
+    .chat-input-row,
+    form[class*="input"] {
+        width: 100% !important;
+        gap: 8px !important;
+        align-items: center !important;
+    }
+
+    textarea,
+    input[type="text"] {
+        min-width: 0 !important;
+        width: 100% !important;
+        min-height: 50px !important;
+
+        padding: 13px 16px !important;
+
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+
+        border-radius: 24px !important;
+    }
+
+    button.primary,
+    button[variant="primary"],
+    button.submit,
+    button.submit-button,
+    .submit-button,
+    button.lg.primary {
+        width: 50px !important;
+        min-width: 50px !important;
+        max-width: 50px !important;
+
+        height: 50px !important;
+        min-height: 50px !important;
+
+        flex: 0 0 50px !important;
+    }
+
+    /* Example questions */
+
+    .examples,
+    .examples-holder,
+    [data-testid="examples"] {
+        margin-top: 10px !important;
+    }
+
+    .examples button,
+    .example,
+    .examples td button,
+    [data-testid="examples"] button {
+        width: 100% !important;
+
+        padding: 10px 12px !important;
+
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* =========================================================
+   FINAL MESSAGE BUBBLE FIX
+   Only the outermost Gradio message container gets a surface.
+   Nested message/prose containers stay transparent.
+   ========================================================= */
+
+/* Reset every possible Gradio message layer first */
+.message-row,
+.message-row > div,
+.message-wrap,
+.bubble-wrap,
+.message-row .role,
+.message-row .message,
+.message-row .message-bubble,
+.message-row .bubble,
+.message-row .prose,
+.message-row .message > div,
+.message-row .message-bubble > div,
+.message-row .bubble > div {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Remove decorative pseudo-elements that can look like inner borders */
+.message-row *::before,
+.message-row *::after {
+    box-shadow: none !important;
+}
+
+/*
+   Style only a message element that is NOT nested inside another
+   .message / .message-bubble / .bubble element.
+*/
+.message-row :is(.message, .message-bubble, .bubble):not(
+    :is(.message, .message-bubble, .bubble)
+    :is(.message, .message-bubble, .bubble)
+) {
+    padding: 12px 16px !important;
+    border-radius: 14px !important;
+    color: #FFFFFF !important;
+}
+
+/* Assistant: one single blue rectangle */
+.message-row.bot-row :is(.message, .message-bubble, .bubble):not(
+    :is(.message, .message-bubble, .bubble)
+    :is(.message, .message-bubble, .bubble)
+),
+.message-row[data-role="assistant"] :is(.message, .message-bubble, .bubble):not(
+    :is(.message, .message-bubble, .bubble)
+    :is(.message, .message-bubble, .bubble)
+) {
+    max-width: 78% !important;
+    background: var(--twin-blue-soft) !important;
+    border-left: 3px solid var(--twin-blue) !important;
+}
+
+/* User: one single dark rectangle */
+.message-row.user-row :is(.message, .message-bubble, .bubble):not(
+    :is(.message, .message-bubble, .bubble)
+    :is(.message, .message-bubble, .bubble)
+),
+.message-row[data-role="user"] :is(.message, .message-bubble, .bubble):not(
+    :is(.message, .message-bubble, .bubble)
+    :is(.message, .message-bubble, .bubble)
+) {
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 72% !important;
+    background: var(--twin-surface-2) !important;
+    border: 1px solid var(--twin-border) !important;
+}
+
+/* Everything inside the single outer bubble remains transparent */
+.message-row :is(.message, .message-bubble, .bubble)
+    :is(.message, .message-bubble, .bubble, .prose),
+.message-row :is(.message, .message-bubble, .bubble)
+    :is(.message, .message-bubble, .bubble, .prose) * {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Keep message text readable */
+.message-row .prose,
+.message-row .prose *,
+.message-row p,
+.message-row li,
+.message-row strong,
+.message-row em {
+    color: #FFFFFF !important;
+}
+
+/* Mobile widths */
+@media (max-width: 640px) {
+    .message-row.bot-row :is(.message, .message-bubble, .bubble):not(
+        :is(.message, .message-bubble, .bubble)
+        :is(.message, .message-bubble, .bubble)
+    ),
+    .message-row[data-role="assistant"] :is(.message, .message-bubble, .bubble):not(
+        :is(.message, .message-bubble, .bubble)
+        :is(.message, .message-bubble, .bubble)
+    ) {
+        max-width: 94% !important;
+    }
+
+    .message-row.user-row :is(.message, .message-bubble, .bubble):not(
+        :is(.message, .message-bubble, .bubble)
+        :is(.message, .message-bubble, .bubble)
+    ),
+    .message-row[data-role="user"] :is(.message, .message-bubble, .bubble):not(
+        :is(.message, .message-bubble, .bubble)
+        :is(.message, .message-bubble, .bubble)
+    ) {
         max-width: 88% !important;
     }
 }
+
 """
 
 
