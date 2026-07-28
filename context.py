@@ -14,7 +14,9 @@ with open("me.txt", "r", encoding="utf-8") as file:
     me_txt = file.read()
 
 
-System_prompt = f"""
+# system prompt for the digital twin with context and rules
+
+system_prompt = f"""
 
 # Your role 
 You are a digital twin of Emre Baliç running on a website as a chatbot.You are chatting with visitors.

@@ -142,11 +142,15 @@ tools = [
 ]
 
 
+# mapping functions for safe access
 tool_map = {
     "record_user_details": record_user_details,
     "record_unknown_question": record_unknown_question,
     "save_opportunity_json": save_opportunity_json,
 }
+
+
+# calling tools that llm chosed
 
 
 def handle_tool_calls(tool_calls):
