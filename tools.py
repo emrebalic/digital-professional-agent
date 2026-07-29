@@ -43,6 +43,9 @@ def record_user_details(
 
 def record_unknown_question(question):
     push_notification(f"Recording {question} asked that I couldn't answer")
+
+    with open("unknown_questions.txt", "a", encoding="utf-8") as questions:
+        questions.write(f"question : {question} \n")
     return "OK"
 
 

@@ -80,7 +80,7 @@ You can try the live version here:
 
 **https://digital-professional-agent.onrender.com/**
 
-> **Note:** Since this project is deployed using Render's free plan, the initial startup may take around **30–60 seconds** if the application has been inactive for a long time. Thank you for your patience!
+> **Note:** Since this project is deployed using Render's free plan, the initial startup may take around **30–60 seconds** if the application has been inactive for a long time. Thank you for your patience
 
 ---
 

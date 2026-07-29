@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 connections.txt
 opportunities.txt
+unknown_questions.txt
