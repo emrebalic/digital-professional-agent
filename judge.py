@@ -58,6 +58,23 @@ Examples:
 
 These refer to the digital twin itself.
 
+The user may respond with short fragments that provide information
+requested earlier in the conversation.
+
+Examples include:
+- a name
+- an email address
+- a company name
+- a role
+- a LinkedIn profile
+- missing opportunity details
+
+If the latest message is a reasonable continuation of the previous
+conversation, allow it even if it is not a complete question.
+
+Always consider the conversation history before deciding.
+When uncertain, allow the message.
+
 Only reject questions that are completely unrelated to the person, such as:
 
 "What is Python?"
@@ -67,19 +84,20 @@ Only reject questions that are completely unrelated to the person, such as:
 
 If a question could reasonably be answered using the person's background, experience, or opinion, ALLOW it.
 
-Return only JSON:
+#CRİTİCALLY İMPORTANT
+
+Return only JSON format:
 
 {
   "allowed": true or false,
-  "reason": "short internal reason",
   "user_message": "polite response if rejected"
 }
 """
 system = [{"role": "system", "content": system_prompt}]
 
 
-def judge_call(message):
-    messages = system + [{"role": "user", "content": message}]
+def judge_call(message, history):
+    messages = system + history + [{"role": "user", "content": message}]
     response = openai.chat.completions.create(model=model_name, messages=messages)
     answer = response.choices[0].message.content
     json_format = json.loads(answer)

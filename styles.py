@@ -1148,102 +1148,64 @@ button[variant="primary"] svg {
 
 JS = """
 () => {
-
     document.title = "Emre Baliç's Digital Twin";
 
+    const getInput = () => {
+        const areas = document.querySelectorAll("textarea");
+        return areas.length ? areas[areas.length - 1] : null;
+    };
 
     const focusInput = () => {
+        const input = getInput();
 
-        const areas =
-            document.querySelectorAll("textarea");
-
-
-        if (areas.length) {
-
-            areas[areas.length - 1].focus();
-
+        if (
+            input &&
+            !input.disabled &&
+            !input.readOnly
+        ) {
+            input.focus();
         }
-
     };
 
+    // Sayfa ilk açıldığında
+    setTimeout(focusInput, 400);
 
-    setTimeout(
-        focusInput,
-        300
-    );
+    // DOM değiştikçe yeni textarea'yı bul ve tekrar odakla
+    const observer = new MutationObserver(() => {
+        setTimeout(focusInput, 80);
+    });
 
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["disabled", "readonly"],
+    });
 
-    const watchTextarea = (area) => {
-
-        if (area.dataset.twinWatched) {
-            return;
-        }
-
-
-        area.dataset.twinWatched = "1";
-
-
-        let wasDisabled =
-            area.disabled ||
-            area.readOnly;
-
-
-        new MutationObserver(() => {
-
-            const isDisabled =
-                area.disabled ||
-                area.readOnly;
-
-
-            if (
-                wasDisabled &&
-                !isDisabled
-            ) {
-
-                area.focus();
-
-            }
-
-
-            wasDisabled =
-                isDisabled;
-
-        }).observe(
-            area,
-            {
-                attributes: true,
-                attributeFilter: [
-                    "disabled",
-                    "readonly"
-                ],
-            }
+    // Enter veya gönderme butonundan sonra cevap tamamlanınca tekrar odaklan
+    document.addEventListener("click", (event) => {
+        const button = event.target.closest(
+            "button.submit, button.submit-button, button.primary"
         );
 
-    };
+        if (button) {
+            setTimeout(focusInput, 300);
+            setTimeout(focusInput, 800);
+            setTimeout(focusInput, 1500);
+        }
+    });
 
-
-    const scan = () => {
-
-        document
-            .querySelectorAll("textarea")
-            .forEach(watchTextarea);
-
-    };
-
-
-    setTimeout(
-        scan,
-        500
-    );
-
-
-    new MutationObserver(scan)
-        .observe(
-            document.body,
-            {
-                childList: true,
-                subtree: true,
-            }
-        );
+    // Kullanıcı Enter ile gönderirse
+    document.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey &&
+            event.target.tagName === "TEXTAREA"
+        ) {
+            setTimeout(focusInput, 300);
+            setTimeout(focusInput, 800);
+            setTimeout(focusInput, 1500);
+        }
+    });
 }
 """

@@ -33,7 +33,7 @@ def record_user_details(
     )
 
     with open("connections.txt", "a", encoding="utf-8") as connections:
-        connections.write(f"email: {email}, linkedin:{linkedin}, notes:{notes}/n")
+        connections.write(f"email: {email}, linkedin:{linkedin}, notes:{notes}\n")
 
     return "OK"
 
@@ -50,7 +50,7 @@ def record_unknown_question(question):
 def save_opportunity(name, company, email, opportunity_type, description):
     with open("opportunities.txt", "a", encoding="utf-8") as opportunity:
         opportunity.write(
-            f" name : {name},email: {email}, company: {company}, opportunity_type:{opportunity_type}, description:{description}/n"
+            f" name : {name},email: {email}, company: {company}, opportunity_type:{opportunity_type}, description:{description} \n"
         )
 
     push_notification(f"new opportunity from {company} :)")
@@ -107,7 +107,21 @@ record_unknown_question_json = {
 
 save_opportunity_json = {
     "name": "save_opportunity",
-    "description": "Use this tool to record that a user has an oppurtunity like any type of offer; freelence, work,advice et. ",
+    "description": """Use this tool whenever a user offers Emre any opportunity.
+
+Examples:
+- internship
+- full-time job
+- freelance work
+- collaboration
+- speaking invitation
+- mentorship
+- networking opportunity
+- partnership
+- business proposal
+- startup opportunity
+
+Always call this tool if someone offers or proposes any opportunity. """,
     "parameters": {
         "type": "object",
         "properties": {
@@ -146,7 +160,7 @@ tools = [
 tool_map = {
     "record_user_details": record_user_details,
     "record_unknown_question": record_unknown_question,
-    "save_opportunity_json": save_opportunity_json,
+    "save_opportunity_json": save_opportunity,
 }
 
 

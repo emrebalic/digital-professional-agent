@@ -13,14 +13,12 @@ model_name = "gpt-5.4-nano"
 
 openai = OpenAI()
 
-judge_result = judge_call
-
 
 system = [{"role": "system", "content": system_prompt}]
 
 
 def chat(message, history):
-    judge_result = judge_call(message)
+    judge_result = judge_call(message, history)
 
     if not judge_result["allowed"]:
         return judge_result["user_message"]
