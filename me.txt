@@ -15,3 +15,7 @@ Okulda aldığım çeşitli derslerde ödev olarak farklı projeler yaparak kend
 -Nesneye yönelik programlama prensiplerini kullanarak airline management uygulaması geliştirdim.
 -Farklı optimizasyon algoritmalarını(gd,sgd,adam) karşılaştırdım.
 -10 adet farklı numerik çözüm yöntemini c dilinde implemente ettim.
+
+#iletişim bilgilerim 
+email : emrebalic3@gmail.Com
+Github ve linkedin profilime chatin yukarısındaki butonlardan ulaşabilirsiniz.
