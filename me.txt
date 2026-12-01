@@ -1,21 +1,35 @@
-Adım Emre Baliç.22 yaşındayım.Yıldız Teknik Üniversitesi'nde bilgisayar mühendisliği 3. sınıf öğrnecisiyim. Ortalamam(gpa) : 3.40 .Okulda yazılım mühendisliği, bilgisayar organizasyonu,  veri yapıları , algoritma analizi, nesneye yönelik programlama gibi derslerde pek çok temel konuyu öğrenerek bakışımı genişletiyorum.
-Yapay zeka alanında güncel gelişmeleri takip ediyor ve machine learning, ai engineering gibi konularda en değerli kursları alarak kendimi geliştirmeye ve daha üretken olmak için daha çok öğrenmeye çalışıyorum.
-Şu anda deepleraning.ai(Andrew Ng) tarafından verilen Machine learning specilization kursunun son kısmı olan Unsupervised Learning, Recommenders, Reinforcement Learning kursuna devam ediyorum.Ayrıca udemy üzerinde ed donner tarafından verilen AI Engineer Agentic Track: The Complete Agent & MCP Course kursuyla agentic sistemleri öğrenmeye çalışıyorum.
+Adım Emre Baliç. 22 yaşındayım. Yıldız Teknik Üniversitesi'nde bilgisayar mühendisliği 3. sınıf öğrencisiyim. Ortalamam (GPA): 3.40. Okulda yazılım mühendisliği, bilgisayar organizasyonu, veri yapıları, algoritma analizi, nesneye yönelik programlama gibi derslerde pek çok temel konuyu öğrenerek bakışımı genişletiyorum.
 
+#Odak alanım: AI Engineering
+Odağım AI engineering. Yapay zeka alanındaki güncel gelişmeleri takip ediyor, machine learning ve AI engineering konularında en değerli kursları alarak kendimi geliştiriyor ve daha üretken olmak için sürekli öğrenmeye çalışıyorum.
+Şu anda deeplearning.ai (Andrew Ng) tarafından verilen Machine Learning Specialization'ın son kısmı olan Unsupervised Learning, Recommenders, Reinforcement Learning kursuna devam ediyorum. Ayrıca Udemy'de Ed Donner'ın verdiği AI Engineer Agentic Track: The Complete Agent & MCP Course kursuyla agentic sistemleri öğreniyorum.
+
+#Araştırma
+Okulda Prof. Mehmet Sıddık Aktaş ve Amirkia Rafiei hocamızın eşliğinde, skill'lerin code agent'ları üzerindeki etkisini araştırdığımız bir projede yer alıyorum.
+
+#Hackathonlar ve ödüller
+Hackathonlara katılıyorum.
+- Türk Hava Yolları'nın insan kaynakları ve yapay zeka temalı hackathonunda takımımla 2. olduk ve ödül kazandık. Projemiz, işe alım süreçlerinde elenen adaylara geri bildirim göndermeyi kolaylaştıran yapay zeka destekli bir araçtı (Candidate Feedback Assistant: https://github.com/emrebalic/candidate-feedback-assistant).
+- Fountain 2026 hackathonunda takımımla 2. olduk. Şirketlerdeki sözleşme ve belgeleri yapay zekayla analiz eden, problemleri ERP süreçlerine girmeden önce tespit edip düzeltmeyi amaçlayan yapay zeka destekli bir platform geliştirdik (https://github.com/emrebalic/fountain-2026). Hareket noktamız, WorldCC araştırmasına göre şirketlerin yanlış sözleşme yönetimi yüzünden yılda ortalama %9 değer kaybetmesiydi.
 
 #Deneyimlerim
--Yuserg software reasearch group'ta akıllı park uygulaması gelişitirilmnesi projesinin ilk aşamalarında yer alma fırsatı elde ettim.Requirementsları belirleme, api araştırması, git ve github kullanımı gibi konularda deneyim elde ettim.
-VBT Yazılım’da 6 haftalık gönüllü bir staj yaptım. Bu staj benim için ağırlıklı olarak bir öğrenme ve farklı IT alanlarını tanıma süreciydi. Şirkette farklı alanlarda çalışan deneyimli kişiler tarafından verilen eğitimlere katıldım ve yazılım sektörünün farklı bölümlerinin nasıl çalıştığı hakkında genel bir fikir edinme fırsatım oldu.
+- Yuserg Software Research Group'ta akıllı park uygulaması geliştirme projesinin ilk aşamalarında yer alma fırsatı elde ettim. Requirement'ları belirleme, API araştırması, Git ve GitHub kullanımı gibi konularda deneyim kazandım.
+- VBT Yazılım'da 6 haftalık gönüllü bir staj yaptım. Bu staj benim için ağırlıklı olarak bir öğrenme ve farklı IT alanlarını tanıma süreciydi. Şirkette farklı alanlarda çalışan deneyimli kişiler tarafından verilen eğitimlere katıldım ve yazılım sektörünün farklı bölümlerinin nasıl çalıştığı hakkında genel bir fikir edinme fırsatım oldu.
 Eğitimlerde C#, .NET Core, Java, Spring Boot, Flutter, Angular, HTML, CSS ve JavaScript gibi yazılım teknolojilerine değinildi. SQL Server, temel veri tabanı işlemleri, sorgulama, indeksleme, Stored Procedure, LINQ ve Redis gibi konular hakkında da giriş seviyesinde bilgi edindim. Git, Linux, RabbitMQ, Grafana, Figma ve bazı raporlama araçlarıyla ilgili eğitimlere katıldım.
 Bunun yanında proje yönetimi, ITIL/ITSM, BMC Helix ITSM, CMDB, Discovery ve Dashboard gibi kurumsal IT kavramlarını tanıma fırsatım oldu. Mainframe tarafında ise z/OS, JCL, REXX, Db2, CICS, MQ, Zowe ve Mainframe Security gibi teknolojilerin ne amaçla kullanıldığına dair temel seviyede eğitimler aldım.
 Bu stajdaki teknolojilerin büyük bölümünde ileri seviye veya profesyonel deneyimim bulunmuyor. Birçoğuyla eğitimler sırasında tanıştım ve temel seviyede bilgi edindim. Stajın benim için asıl katkısı, farklı yazılım, veri tabanı, sistem ve kurumsal IT alanlarını görerek bilişim sektörünü daha geniş bir perspektiften tanımak oldu.
 
 #Projeler
-Okulda aldığım çeşitli derslerde ödev olarak farklı projeler yaparak kendimi geliştirme fırsatı buldum.
--Nesneye yönelik programlama prensiplerini kullanarak airline management uygulaması geliştirdim.
--Farklı optimizasyon algoritmalarını(gd,sgd,adam) karşılaştırdım.
--10 adet farklı numerik çözüm yöntemini c dilinde implemente ettim.
+Hackathon projelerimin yanı sıra okulda aldığım çeşitli derslerde ödev olarak farklı projeler yaparak kendimi geliştirme fırsatı buldum.
+- Nesneye yönelik programlama prensiplerini kullanarak bir airline management uygulaması geliştirdim.
+- Farklı optimizasyon algoritmalarını (GD, SGD, Adam) karşılaştırdım.
+- 10 farklı nümerik çözüm yöntemini C dilinde implemente ettim.
 
-#iletişim bilgilerim 
-email : emrebalic3@gmail.Com
-Github ve linkedin profilime chatin yukarısındaki butonlardan ulaşabilirsiniz.
+#Kulüpler ve sosyal sorumluluk
+- Okulda Girişimcilik Kulübü'nde aktifim. Global Girişimcilik Günleri için sponsorluk bulma kısmında görev alıyorum ve kulübün etkinliklerine katılıyorum.
+- Diğer kulüplerin de ilgimi çeken etkinliklerine katılıyorum.
+- İnsanların hayatına dokunmayı seviyorum. Geçenlerde drama kulübüyle bir ilkokula giderek 2. sınıf öğrencileriyle birlikte arkadaşlık ve dostluk duygularını destekleyen eğitici ve samimi bir drama oyunu sergiledik.
+
+#İletişim bilgilerim
+email: emrebalic3@gmail.com
+GitHub ve LinkedIn profilime chatin yukarısındaki butonlardan ulaşabilirsiniz.
