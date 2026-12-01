@@ -1,18 +1,16 @@
 import gradio as gr
-from dotenv import load_dotenv
-from openai import OpenAI
 
 from context import system_prompt
 from judge import judge_call
+from llm import complete
 from styles import CSS, EXAMPLES, HEADER_HTML, JS
 from tools import handle_tool_calls, tools
 
-load_dotenv(override=True)
-
-model_name = "gpt-5.4-nano"
-
-openai = OpenAI()
-
+MAX_TOOL_ROUNDS = 5
+ERROR_MESSAGE = (
+    "Sorry, I can't answer right now because of a technical problem. "
+    "Please try again in a moment, or reach Emre at emrebalic3@gmail.com."
+)
 
 system = [{"role": "system", "content": system_prompt}]
 
@@ -33,30 +31,31 @@ def clean_history(history):
     return cleaned
 
 
-def chat(message, history):
+def chat(message, history, request: gr.Request = None):
+    session_id = getattr(request, "session_hash", None) or "anonymous"
     history = clean_history(history)
-    judge_result = judge_call(message, history)
+    try:
+        judge_result = judge_call(message, history, session_id)
 
-    if not judge_result.get("allowed", True):
-        return judge_result.get(
-            "user_message",
-            "I can only talk about Emre's professional background, skills and projects.",
-        )
+        if not judge_result.get("allowed", True):
+            return judge_result.get(
+                "user_message",
+                "I can only talk about Emre's professional background, skills and projects.",
+            )
 
-    messages = system + history + [{"role": "user", "content": message}]
-    response = openai.chat.completions.create(
-        model=model_name, messages=messages, tools=tools
-    )
-    while response.choices[0].finish_reason == "tool_calls":
-        message = response.choices[0].message
-        tool_calls = message.tool_calls
-        results = handle_tool_calls(tool_calls)
-        messages.append(message)
-        messages.extend(results)
-        response = openai.chat.completions.create(
-            model=model_name, messages=messages, tools=tools
-        )
-    return response.choices[0].message.content
+        messages = system + history + [{"role": "user", "content": message}]
+        response = complete(messages, session_id, tools=tools)
+        for _ in range(MAX_TOOL_ROUNDS):
+            reply = response.choices[0].message
+            if not reply.tool_calls:
+                break
+            messages.append(reply)
+            messages.extend(handle_tool_calls(reply.tool_calls))
+            response = complete(messages, session_id, tools=tools)
+        return response.choices[0].message.content
+    except Exception as error:
+        print(f"Chat failed: {type(error).__name__}: {error}", flush=True)
+        return ERROR_MESSAGE
 
 
 if __name__ == "__main__":

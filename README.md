@@ -69,10 +69,22 @@ This demonstrates how AI agents can move beyond answering questions and begin ta
 ## Technologies
 
 - Python
-- OpenAI API
+- OpenAI API or each::labs LLM Router
 - Gradio
 - Pushover
 - uv
+
+## LLM provider
+
+All model calls go through `llm.py`, so the twin can run on either provider without code changes:
+
+| Environment variable | Provider | Default model |
+|---|---|---|
+| `OPENAI_API_KEY` | OpenAI API | `gpt-5.4-nano` |
+| `EACHLABS_API_KEY` (takes priority when set) | [each::labs LLM Router](https://docs.eachlabs.ai/llm-router/overview), OpenAI-compatible | `openai/gpt-5.4-nano` |
+
+`MODEL_NAME` overrides the model. With each::labs, every request carries a pseudonymous
+`safety_identifier` derived from the visitor's Gradio session, as the router requires.
 
 ## Live Demo
 

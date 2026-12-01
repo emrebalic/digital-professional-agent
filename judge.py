@@ -1,13 +1,6 @@
 import json
 
-from dotenv import load_dotenv
-from openai import OpenAI
-
-load_dotenv(override=True)
-
-model_name = "gpt-5.4-nano"
-
-openai = OpenAI()
+from llm import complete
 
 system_prompt = """
 You are a routing classifier for a digital twin.
@@ -96,13 +89,11 @@ Return only JSON format:
 system = [{"role": "system", "content": system_prompt}]
 
 
-def judge_call(message, history):
+def judge_call(message, history, session_id="anonymous"):
     messages = system + history + [{"role": "user", "content": message}]
     try:
-        response = openai.chat.completions.create(
-            model=model_name,
-            messages=messages,
-            response_format={"type": "json_object"},
+        response = complete(
+            messages, session_id, response_format={"type": "json_object"}
         )
         return json.loads(response.choices[0].message.content)
     except Exception as error:
