@@ -98,7 +98,14 @@ system = [{"role": "system", "content": system_prompt}]
 
 def judge_call(message, history):
     messages = system + history + [{"role": "user", "content": message}]
-    response = openai.chat.completions.create(model=model_name, messages=messages)
-    answer = response.choices[0].message.content
-    json_format = json.loads(answer)
-    return json_format
+    try:
+        response = openai.chat.completions.create(
+            model=model_name,
+            messages=messages,
+            response_format={"type": "json_object"},
+        )
+        return json.loads(response.choices[0].message.content)
+    except Exception as error:
+        # The judge is only a guardrail: if it fails, let the main assistant answer.
+        print(f"Judge failed, allowing message: {error}", flush=True)
+        return {"allowed": True}

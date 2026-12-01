@@ -17,11 +17,31 @@ openai = OpenAI()
 system = [{"role": "system", "content": system_prompt}]
 
 
+def clean_history(history):
+    """Gradio 6 adds `metadata`/`options` keys and stores content as a list of
+    parts; the OpenAI API only accepts `role` and `content`, so keep just those."""
+    cleaned = []
+    for item in history:
+        content = item.get("content")
+        if isinstance(content, list):
+            content = "".join(
+                part.get("text", "") if isinstance(part, dict) else str(part)
+                for part in content
+            )
+        if content:
+            cleaned.append({"role": item["role"], "content": content})
+    return cleaned
+
+
 def chat(message, history):
+    history = clean_history(history)
     judge_result = judge_call(message, history)
 
-    if not judge_result["allowed"]:
-        return judge_result["user_message"]
+    if not judge_result.get("allowed", True):
+        return judge_result.get(
+            "user_message",
+            "I can only talk about Emre's professional background, skills and projects.",
+        )
 
     messages = system + history + [{"role": "user", "content": message}]
     response = openai.chat.completions.create(

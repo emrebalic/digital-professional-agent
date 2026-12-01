@@ -13,14 +13,18 @@ pushover_url = "https://api.pushover.net/1/messages.json"
 
 
 def push_notification(text):
-    requests.post(
-        pushover_url,
-        data={
-            "token": pushover_token,
-            "user": pushover_user,
-            "message": text,
-        },
-    )
+    try:
+        requests.post(
+            pushover_url,
+            data={
+                "token": pushover_token,
+                "user": pushover_user,
+                "message": text,
+            },
+            timeout=10,
+        )
+    except requests.RequestException as error:
+        print(f"Pushover notification failed: {error}", flush=True)
 
 
 # records name and email to a txt file
@@ -163,7 +167,7 @@ tools = [
 tool_map = {
     "record_user_details": record_user_details,
     "record_unknown_question": record_unknown_question,
-    "save_opportunity_json": save_opportunity,
+    "save_opportunity": save_opportunity,
 }
 
 
@@ -174,10 +178,14 @@ def handle_tool_calls(tool_calls):
     results = []
     for tool_call in tool_calls:
         tool_name = tool_call.function.name
-        arguments = json.loads(tool_call.function.arguments)
         print(f"Tool called:{tool_name}", flush=True)
         tool = tool_map.get(tool_name)
-        result = tool(**arguments) if tool else "unknown tool" + tool_name
+        try:
+            arguments = json.loads(tool_call.function.arguments or "{}")
+            result = tool(**arguments) if tool else "unknown tool: " + tool_name
+        except Exception as error:
+            print(f"Tool {tool_name} failed: {error}", flush=True)
+            result = f"Tool {tool_name} failed"
         results.append(
             {
                 "role": "tool",
